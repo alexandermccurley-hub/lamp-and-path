@@ -187,6 +187,9 @@ const THREADS = [
 
 const STARTERS = [['Ps 1:1-6', 'Two ways to live'], ['Ps 23:1-6', 'The LORD is my shepherd'], ['Rom 8:28-39', 'Nothing can separate us'], ['Eph 2:1-10', 'By grace through faith'], ['John 1:1-14', 'The Word made flesh'], ['Isa 53:1-12', 'The suffering servant'], ['Phil 2:5-11', 'The mind of Christ'], ['Deut 6:4-9', 'Hear, O Israel']];
 
+// Titles for the parts of well-known passages, by the verse each part starts at.
+const PARTS = { '18.1.1': 'The blessed man', '18.1.4': 'The ungodly', '18.23.1': 'The LORD my shepherd', '18.23.5': 'The LORD my host', '44.8.28': 'God’s purpose, start to finish', '44.8.31': 'Who can be against us?', '44.8.35': 'Nothing can separate us', '48.2.1': 'Dead in sins', '48.2.4': 'Made alive with Christ', '48.2.8': 'By grace, for good works', '42.1.1': 'The Word, life and light', '42.1.6': 'John the witness', '42.1.9': 'Refused and received', '42.1.14': 'The Word made flesh', '22.53.1': 'Despised', '22.53.4': 'Wounded for us', '22.53.7': 'Silent to the grave', '22.53.10': 'Satisfied and exalted', '49.2.5': 'He humbled himself', '49.2.9': 'God exalted him', '4.6.4': 'Love the LORD', '4.6.6': 'Keep his words always' };
+
 const ALIAS = { gn: 0, ge: 0, ex: 1, exo: 1, lv: 2, nm: 3, nu: 3, dt: 4, jos: 5, jdg: 6, jgs: 6, rth: 7, '1sm': 8, '2sm': 9, '1ki': 10, '2ki': 11, '1kgs': 10, '2kgs': 11, jb: 17, ps: 18, psalm: 18, pss: 18, pr: 19, prv: 19, ec: 20, songs: 21, sos: 21, songofsongs: 21, canticles: 21, is: 22, jr: 23, ezk: 25, eze: 25, dn: 26, ob: 30, jon: 31, mi: 32, hb: 34, zec: 37, mt: 39, mk: 40, mr: 40, lk: 41, jn: 42, jhn: 42, joh: 42, ac: 43, ro: 44, rm: 44, '1co': 45, '2co': 46, ga: 47, ep: 48, ph: 49, php: 49, phil: 49, cl: 50, '1th': 51, '2th': 52, '1ti': 53, '2ti': 54, '1tm': 53, '2tm': 54, ti: 55, phm: 56, phlm: 56, philem: 56, jas: 58, jam: 58, jm: 58, '1pt': 59, '2pt': 60, '1jn': 61, '2jn': 62, '3jn': 63, jud: 64, rv: 65, re: 65 };
 
 function findBook(s) {

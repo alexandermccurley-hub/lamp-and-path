@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lamp and Path</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app-shell.css">
+<meta name="description" content="Memorize the King James Bible, with a timeline and the story of every book.">
+<meta name="theme-color" content="#0e4a52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lamp and Path">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h13c3 0 5-2 6-4-2 0-3-1-6-1H5c-2 0-3 2-2 5z" fill="currentColor"/><path d="M7 18h8l1.500 3h-11z" fill="currentColor"/><path class="fl" d="M20.500 1.500c.5 3 2.500 3.500 2.500 6 0 1.500-1 2.300-2.300 2.300S18.400 9 18.400 7.500c0-2.300 1.900-3 2.100-6z"/></svg>Lamp and Path</a>
+</header>
+<main id="main" tabindex="-1"><p class="wait">Loading.</p></main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><path d="M2 20c4-6 7-8 10-8s6 2 10 8"/><path d="M12 3v4M4.500 6.500l2.500 2.500M19.500 6.500 17 9"/></svg>Today</a>
+  <a href="#verses" data-tab="verses"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg>Verses</a>
+  <a href="#timeline" data-tab="timeline"><svg viewBox="0 0 24 24"><path d="M2 17c4 0 4-9 9-9s5 6 11 4"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="12.500" r="2"/></svg>Timeline</a>
+  <a href="#books" data-tab="books"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM8 7h4v13H8zM13.500 5.500l4-1L21 19l-4 1z"/></svg>Books</a>
+</nav>
+<div id="ses" role="dialog" aria-modal="true" aria-labelledby="sesT" hidden></div>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="keys.js"></script>
+<script src="books.js"></script>
+<script src="art.js"></script>
+<script src="logic.js"></script>
+<script src="mic.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</body>
+</html>

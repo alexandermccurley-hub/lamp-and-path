@@ -279,7 +279,7 @@ function leadIn(id) { const [b, c, v] = P(id), p = items[`${b}.${c}.${v - 1}`]; 
 const markHTML = (marks, n) => marks.map((m, x) => m.k === 'ok' ? esc(m.w) : `<span class="${m.k}" ${S.voice || S.pr ? `data-a="heard" data-id="${n}" data-m="${x}" role="button" tabindex="0"` : ''}>${esc(m.w)}${m.said ? ` <small>${S.voice || S.pr ? 'heard' : 'you said'} ${esc(m.said)}</small>` : ''}</span>`).join(' ');
 // Reciting while still learning: the mic checks what you said, and nothing is scored.
 const practiseText = i => S.stage === 1 ? lineTexts(i.t).slice(0, (S.line || 0) + 1).map(l => l.map(x => x[0]).join('')).join('') : i.t;
-const practiseBox = () => S.pr ? `<div class="said"><h3>${['Not yet. Try it again.', 'Nearly there.', 'You had it.'][verdict(S.pr)]}</h3><div class="res">${markHTML(S.pr, 0)}</div><p class="small mute">Said a marked word correctly? Tap it. The microphone mishears some old words.</p><button class="btn" data-a="again">Recite again</button></div>` : window.Mic ? `<div id="micbox" class="mini">${Mic.idle()}</div>` : '';
+const practiseBox = () => S.pr ? `<div class="said"><h3>${['Not yet. Try it again.', 'Nearly there.', 'You had it.'][verdict(S.pr)]}</h3><div class="res">${markHTML(S.pr, 0)}</div><p class="small mute">Said a marked word correctly? Tap it.</p><button class="btn" data-a="again">Recite again</button></div>` : window.Mic ? `<div id="micbox" class="mini">${Mic.idle()}</div>` : '';
 function drawS() {
   window.Mic?.cancel();
   const ids = S.q[S.n], g = ids?.map(i => items[i]);
@@ -296,15 +296,17 @@ function drawS() {
   const lead = leadIn(ids[0]);
   if (S.marks) {
     const names = ['Missed', 'Almost', 'Got it'];
-    ses.innerHTML = `${head}<div class="body">${meter}${S.said ? `<div class="key"><span><i style="background:var(--bad)"></i>missed or different</span><span><i style="background:var(--warn)"></i>close, or misheard</span><span><s class="mute">extra word</s></span></div>${S.voice ? `<p class="small mute" style="margin-bottom:12px">The microphone mishears some old words. If you said a marked word correctly, tap it.</p>` : ''}` : ''}${g.map((i, n) => `<div class="res">${S.marks[n] ? markHTML(S.marks[n], n) : lined(i.t, esc)}</div><div class="seg" role="group" aria-label="How well did you know ${esc(refOf(i.id))}?">${names.map((t, v) => { const o = schedule(i, v, today()), d = o.due - today(); return `<button data-a="v" data-id="${n}" data-v="${v}" aria-pressed="${S.v[n] === v}">${t}${S.mode === 'learn' ? '' : `<small>${d === 1 ? 'tomorrow' : `in ${d} days`}</small>`}</button>`; }).join('')}</div>`).join('')}</div><div class="foot">${S.mode === 'learn' ? `<button class="btn" data-a="stage" data-id="2">Practise more</button>` : ''}<button class="btn go" data-a="keep">Save</button></div>`; return;
+    ses.innerHTML = `${head}<div class="body">${meter}${S.said ? `<div class="key"><span><i style="background:var(--bad)"></i>missed or different</span><span><i style="background:var(--warn)"></i>close, or misheard</span><span><s class="mute">extra word</s></span></div>${S.voice ? `<p class="small mute" style="margin-bottom:12px">If you said a marked word correctly, tap it.</p>` : ''}` : ''}${g.map((i, n) => `<div class="res">${S.marks[n] ? markHTML(S.marks[n], n) : lined(i.t, esc)}</div><div class="seg" role="group" aria-label="How well did you know ${esc(refOf(i.id))}?">${names.map((t, v) => { const o = schedule(i, v, today()), d = o.due - today(); return `<button data-a="v" data-id="${n}" data-v="${v}" aria-pressed="${S.v[n] === v}">${t}${S.mode === 'learn' ? '' : `<small>${d === 1 ? 'tomorrow' : `in ${d} days`}</small>`}</button>`; }).join('')}</div>`).join('')}</div><div class="foot">${S.mode === 'learn' ? `<button class="btn" data-a="stage" data-id="2">Practise more</button>` : ''}<button class="btn go" data-a="keep">Save</button></div>`; return;
   }
   if (S.mode === 'learn' && S.stage === 1) { const u = buildUp(g[0]); ses.innerHTML = `${head}<div class="body">${meter}${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${u.body}</div><div class="foot">${u.foot}</div>`; return; }
   if (S.mode === 'learn' && S.stage < 4) { ses.innerHTML = `${head}<div class="body">${meter}${lead ? `<p class="lead">${esc(lead)}</p>` : ''}<p class="big">${S.stage ? faded(g[0]) : lined(g[0].t, esc)}</p><p class="mute" style="margin-top:20px">${S.stage ? 'Say it aloud. Tap a gap if you are stuck.' : 'Read it aloud two or three times, one line to a breath.'}</p>${S.stage ? practiseBox() : ''}</div><div class="foot"><button class="btn go" data-a="stage" data-id="${S.stage + 1}">${['Build it up line by line', '', 'First letters only', 'Now from memory'][S.stage]}</button></div>`; return; }
   ses.innerHTML = `${head}<div class="body">${meter}${S.lead && lead ? `<p class="lead">${esc(lead)}</p>` : ''}${S.first ? `<p class="scr mute" style="margin-bottom:12px">${g.map(i => words(i.t).map(w => esc(w[0].match(/\w/) ? w[0] : w[1] || w[0])).join(' ')).join(' / ')}</p>` : ''}${window.Mic ? `<div id="micbox">${Mic.idle()}</div>` : ''}<label for="say" style="font-weight:700;display:block;margin-bottom:8px">${window.Mic ? 'Or type it' : 'Type it, or recite it aloud'}</label><textarea id="say" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Start here">${esc(S.said || '')}</textarea><p class="hint small mute">${window.Mic ? '' : 'To recite, tap in the box, then the microphone on your iPhone keyboard. '}Capitals and punctuation do not count.</p><div class="row">${lead && !S.lead ? `<button class="btn" data-a="lead">What comes before?</button>` : ''}${S.first ? '' : `<button class="btn" data-a="first">First letters</button>`}</div></div><div class="foot"><button class="btn" data-a="self">Show the text</button><button class="btn go" data-a="check" ${S.said ? '' : 'disabled'}>Check it</button></div>`;
   $('#say').addEventListener('input', e => { S.said = e.target.value; delete S.voice; $('[data-a=check]').disabled = !S.said.trim(); hot?.snapshot(() => ({ S, thr, part })); });
 }
-function check() {
-  const g = S.q[S.n].map(i => items[i]), m = grade(g.map(i => i.t).join(' '), S.said, S.voice), ends = []; let t = 0; g.forEach(i => ends.push(t += words(i.t).length));
+function check() { place(grade(S.q[S.n].map(i => items[i].t).join(' '), S.said)); }
+// Shares the marks out among the verses being recited, and suggests a result for each.
+function place(m) {
+  const g = S.q[S.n].map(i => items[i]), ends = []; let t = 0; g.forEach(i => ends.push(t += words(i.t).length));
   S.marks = g.map(() => []); let n = 0; m.forEach(x => { if (x.i >= 0) while (x.i >= ends[n]) n++; S.marks[n].push(x.i >= 0 ? { ...x, i: x.i - (n ? ends[n - 1] : 0) } : x); });
   S.v = S.marks.map(x => Math.min(verdict(x), S.first ? 1 : 2)); drawS();
 }
@@ -320,7 +322,16 @@ const act = {
   stop() { window.Mic?.cancel(); stop(); }, check, keep,
   again: () => { delete S.pr; drawS(); $('#micbox .mic')?.click(); },
   heard: d => { if (S.pr) { const x = S.pr[+d.m]; if (x.k === 'extra') S.pr.splice(+d.m, 1); else { x.k = 'ok'; x.said = ''; } return drawS(); } const m = S.marks[+d.id], x = m[+d.m]; if (x.k === 'extra') m.splice(+d.m, 1); else { x.k = 'ok'; x.said = ''; } S.v[+d.id] = Math.min(verdict(m), S.first ? 1 : 2); drawS(); },
-  mic: () => Mic.tap({ el: $('#micbox'), prompt: S.q[S.n], done: t => { if (!S || S.done) return; if (S.mode === 'learn' && S.stage < 4) { S.pr = grade(practiseText(items[S.q[S.n][0]]), t, 1); drawS(); $('.said')?.scrollIntoView({ block: 'nearest' }); return; } S.said = t; S.voice = 1; check(); } }),
+  // The engine listens for exactly these words, and answers with a mark for each one.
+  mic: () => {
+    const g = S.q[S.n].map(i => items[i]), learn = S.mode === 'learn' && S.stage < 4;
+    const spoken = learn ? words(practiseText(g[0])) : g.flatMap(i => words(i.t));
+    Mic.tap({ el: $('#micbox'), words: spoken, done: (marks, heard) => {
+      if (!S || S.done) return; if (window.Tidy) marks = Tidy.tidy(marks, spoken);
+      if (learn) { S.pr = marks; drawS(); $('.said')?.scrollIntoView({ block: 'nearest' }); return; }
+      S.said = heard || ' '; S.voice = 1; place(marks);
+    } });
+  },
   micx: () => { Mic.cancel(); drawS(); },
   copy: () => { const t = backup(); if (!t) return toast('There is nothing to back up yet.'); navigator.clipboard.writeText(t).then(() => { ls.set('lp-bak', today()); toast('Copied. Paste it somewhere safe.'); }, () => { $('#bak').value = t; $('#bak').select(); toast('Select the text below and copy it by hand.'); }); }, restore: () => restore($('#bak').value),
   review: () => start('test', runs(due(), 4).map(g => g.map(i => i.id))),
